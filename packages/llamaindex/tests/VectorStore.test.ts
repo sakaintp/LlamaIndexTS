@@ -22,6 +22,7 @@ describe("Testing VectorStore utils", () => {
   test("metadataDictToNode should reconstructs node and remove text (except embedding)", () => {
     const metadata = nodeToMetadata(node, true);
     const newNode = metadataDictToNode(metadata);
+    expect(newNode).toBeInstanceOf(Document);
     expect(newNode.metadata).toEqual({ meta1: "Some metadata" });
     expect(() => newNode.getEmbedding()).toThrow();
     expect(newNode.getContent(MetadataMode.NONE)).toEqual("");
